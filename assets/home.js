@@ -46,6 +46,11 @@ const projects=[
       "Brand Awareness",
       "Lead Generation"
     ]
+  },
+  {
+    "id": "ispa",
+    "tags": ["E-commerce","Product Marketing","Social Media"],
+    "goals": ["Brand Awareness", "Sales"]
   }
 ],unique=k=>[...new Set(projects.flatMap(d=>d[k]))].sort((a,b)=>a.localeCompare(b,'en'))
 let tag='',sel=$('select'),mq=matchMedia('(max-width:760px)')
@@ -64,7 +69,7 @@ function sizing(){all('details').forEach(el=>el.open=!mq.matches)}
 sizing();mq.onchange=sizing
 
 
-const cases={"oppo":"/case-studies/oppo-find-x9/","red-cross":"/case-studies/singapore-red-cross/","mbs":"/case-studies/marina-bay-sands/","mg":"/case-studies/mgs5-ev/"}
+const cases={"oppo":"/case-studies/oppo-find-x9/","red-cross":"/case-studies/singapore-red-cross/","mbs":"/case-studies/marina-bay-sands/","mg":"/case-studies/mgs5-ev/","ispa":"/case-studies/ispa-showerhead/"}
 function route(){
  const [key,part]=location.hash.slice(1).split('/')
  const id=key.replace(/^case-/,'').replace(/^redcross$/,'red-cross')
