@@ -86,3 +86,5 @@ body:has(#viewer[open]){overflow:hidden}
 @media(min-width:761px){.rail h2{margin-bottom:24px}}
 .pic.oppo{background-image:url(/assets/oppo.jpg)}.pic.red-cross{background-image:url(/assets/red-cross.png)}.pic.mbs{background-image:url(/assets/mbs.jpg)}.pic.mg{background-image:url(/assets/mgs5.jpg)}
 .pic.ispa{background-image:url(/assets/ispa-feature-diagram.png);background-size:contain;background-color:#fff}
+.pic.miniw{display:block;width:100%;height:auto;aspect-ratio:auto}
+#miniw .reel img,body:has(#miniw) #viewer img{object-fit:scale-down}
