@@ -83,8 +83,8 @@ let n=0
 projects.forEach((d,i)=>{let show=(!tag||d.tags.includes(tag))&&(!sel.value||d.goals.includes(sel.value));let c=$('#card-'+d.id);c.hidden=!show;if(show){
   c.classList.remove('offset')
   n++
-  if(animate && !reduce && c.animate)
-    c.querySelector('.card').animate([{opacity:.65,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:230,delay:(n-1)*32,easing:'ease-out'})
+  if(animate && !reduce && c.animate && !c.classList.contains('awaiting-entry'))
+    c.querySelector('.card').animate([{opacity:.65},{opacity:1}],{duration:230,delay:(n-1)*32,easing:'ease-out'})
 }})
 $('output').textContent=n+' of '+projects.length
 $('.empty').hidden=!!n
@@ -165,7 +165,10 @@ function initMotion(){
      const el=entry.target
      observer.unobserve(el)
      if(el===results)figures.forEach(count)
-     else enter(el,22,85*i++)
+     else {
+       el.classList.remove('awaiting-entry')
+       if(!el.matches(':focus-within'))enter(el,16,70*i++)
+     }
    }
  },{threshold:.12})
  const cards=all('.gallery article'),figures=all('.impact b'),results=$('.impact > div')
@@ -181,10 +184,15 @@ function initMotion(){
  }
  function setMotion(value){
    reduce=value;stop()
+   if(reduce)for(const card of cards)card.classList.remove('awaiting-entry')
  }
  preference.addEventListener('change',e=>setMotion(e.matches))
  if(!location.hash||location.hash==='#home')headline()
- for(const el of [...cards,results])observer.observe(el)
+ for(const card of cards){
+   if(!reduce)card.classList.add('awaiting-entry')
+   observer.observe(card)
+ }
+ observer.observe(results)
 }
 initMotion()
 
