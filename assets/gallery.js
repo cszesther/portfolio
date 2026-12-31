@@ -1,12 +1,17 @@
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
 const reel=$('.reel'),slides=all('.reel figure'),dots=all('.reel-dots button')
+function caption(label,count,i){
+ const position=(i+1)+' / '+slides.length
+ if(count)count.textContent=position
+ label.textContent=(count?'':position+' · ')+slides[i].dataset.label
+}
 let index=-1,drag=null
 function offset(i){return slides[i].offsetLeft+(slides[i].offsetWidth-reel.clientWidth)/2}
 function indicate(i){
  if(i===index)return
  index=i
  dots.forEach((b,j)=>b.setAttribute('aria-current',i===j))
- $('.reel-label').textContent=slides[i].dataset.label
+ caption($('.reel-label'),$('.slide-count'),i)
 }
 function nearest(){return slides.reduce((n,s,i)=>Math.abs(offset(i)-reel.scrollLeft)<Math.abs(offset(n)-reel.scrollLeft)?i:n,0)}
 function move(i,instant=false){
@@ -27,7 +32,7 @@ function showImage(i){
  opened=Math.max(0,Math.min(slides.length-1,i))
  const img=slides[opened].querySelector('img'),full=$('#viewer img')
  full.src=img.src;full.alt=img.alt
- $('#photo-label').textContent=slides[opened].dataset.label
+ caption($('#photo-label'),$('.photo-count'),opened)
  $('#prev-photo').disabled=opened===0
  $('#next-photo').disabled=opened===slides.length-1
  if(!viewer.open)viewer.showModal()

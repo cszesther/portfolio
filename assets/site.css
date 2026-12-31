@@ -85,6 +85,39 @@ body:has(#viewer[open]){overflow:hidden}
 
 @media(min-width:761px){.rail h2{margin-bottom:24px}}
 .pic.oppo{background-image:url(/assets/oppo.jpg)}.pic.red-cross{background-image:url(/assets/red-cross.png)}.pic.mbs{background-image:url(/assets/mbs.jpg)}.pic.mg{background-image:url(/assets/mgs5.jpg)}
-.pic.ispa{background-image:url(/assets/ispa-feature-diagram.png);background-size:contain;background-color:#fff}
+.gallery .pic.ispa-hero{width:100%;height:auto;display:block;aspect-ratio:auto}
 .pic.miniw{display:block;width:100%;height:auto;aspect-ratio:auto}
 #miniw .reel img,body:has(#miniw) #viewer img{object-fit:scale-down}
+.lead .pic.ispa-hero{display:block;width:100%;height:auto;aspect-ratio:auto}
+
+.references{border-top:var(--line);text-align:center}
+.references blockquote{font-size:clamp(19px,1.65vw,25px);line-height:1.5;letter-spacing:-.015em;margin:0}
+.contact-line{display:grid;gap:16px}
+.invite{max-width:none;width:100%;font-size:clamp(15px,1.25vw,17px);line-height:1.55}
+.contact-icons{gap:26px}
+.contact-icons a{display:inline-flex;width:auto;align-items:center;gap:8px;font-size:16px;line-height:1.25;font-weight:600}
+.contact-icons a svg,.contact-icons a:last-child svg{height:1em;top:-1px;flex:none}
+:where(a,button,select,summary,[tabindex]):focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.card:is(:hover,:focus-visible) h3{color:var(--blue)}
+
+@media(prefers-reduced-motion:reduce){.card:hover .pic{transform:none}}
+
+.intro .word{display:inline-block;color:inherit}
+.impact b{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:440px){.impact a{grid-template-columns:38% minmax(0,1fr)}.impact b{font-size:clamp(26px,8vw,35px)}}
+
+.quotes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.quotes figure{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;align-items:center;padding-inline:2%}
+.references blockquote{max-width:780px;text-wrap:pretty}
+.review-controls:not([hidden]){display:flex;justify-content:center;align-items:center;margin-top:14px}
+.review-controls button{display:grid;place-items:center;min-width:42px;min-height:44px}
+.review-controls [aria-current]::before{content:"";width:9px;height:9px;border-radius:12px;background:#a1a1a1}
+.review-controls [aria-current=true]::before{width:23px;background:var(--blue)}
+@media(min-width:761px){.intro h1{font-size:clamp(32px,3.3vw,46px)}}
+#red-cross .reel-bar{display:grid;gap:6px;grid-template-columns:minmax(0,1fr);line-height:1.5}
+#red-cross .reel-dots{justify-content:center}
+.slide-count,.photo-count{font-variant-numeric:tabular-nums;white-space:nowrap}
+.slide-count{font-size:14px;color:var(--grey);margin-right:10px}
+#red-cross .reel-dots button{width:clamp(34px,11vw,44px)}
+body:has(#red-cross) #viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:96dvh;max-height:96dvh}
+body:has(#red-cross) #viewer img{height:100%;min-height:0}
